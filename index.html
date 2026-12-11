@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invoice Desk</title>
 <meta name="claude:search" content="A working invoice generator for freelancers. Fill in your details, add line items, and see a live invoice with tax and totals, then copy it as text or save it. Free plan adds a watermark and saves 3 invoices; Pro removes both. Similar to simple invoicing apps like Wave or Invoice Simple.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -88,7 +93,11 @@ button.ghost{min-width:44px}
 a{color:var(--accent)}
 a:focus-visible,main:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;padding:0}header,.skip,.actions,.msg,.saved,main>.stack{display:none!important}main{display:block}.paper{border:none;box-shadow:none;padding:0}}
+.paper td{color:var(--paper-ink)}
 </style>
+</head>
+<body>
 
 <a class="skip" href="#main">Skip to the invoice form</a>
 <div class="wrap">
@@ -141,7 +150,7 @@ a:focus-visible,main:focus-visible{outline:3px solid var(--accent);outline-offse
       <input id="code" placeholder="Unlock code" aria-label="Unlock code">
       <button id="unlock" class="primary" type="button">Unlock</button>
     </div>
-    <p class="hint" style="margin-top:8px">To buy a code, pay by Opay transfer to <b id="opay">08088028249</b>, then send your proof of payment to the seller and you will receive your unlock code.</p>
+    <p class="hint" style="margin-top:8px">To buy a code, pay by Opay transfer to <b id="opay">08088028249</b>, then send your proof of payment on WhatsApp to 08088028249 and you will receive your unlock code.</p>
     <p class="msg" id="unlockMsg" role="status"></p>
 <p class="sr" id="totalSr" aria-live="polite"></p>
   </section>
@@ -150,6 +159,7 @@ a:focus-visible,main:focus-visible{outline:3px solid var(--accent);outline-offse
 <div>
   <div class="actions">
     <button class="primary" id="copy" type="button">Copy as text</button>
+    <button id="pdf" type="button">Save as PDF</button>
     <button id="save" type="button">Save invoice</button>
     <button id="reset" type="button">New invoice</button>
   </div>
@@ -270,6 +280,7 @@ document.addEventListener("click",function(e){
   if(el.dataset.rm){var l=load().filter(function(x){return String(x.id)!==el.dataset.rm});store("invd_saved",JSON.stringify(l));renderSaved()}
 });
 $("addItem").onclick=function(){state.items.push({d:"",q:1,r:0});renderItems();renderPaper()};
+$("pdf").onclick=function(){window.print()};
 $("copy").onclick=function(){
   var txt=textInvoice();
   var done=function(){say("Invoice copied. Paste it into an email or chat.")};
@@ -312,3 +323,5 @@ $("issue").value=today();$("due").value=today(14);
 renderItems();applyPlan();
 checkCode(store("invd_pro")).then(function(ok){if(ok){isPro=true;applyPlan()}});
 </script>
+</body>
+</html>
